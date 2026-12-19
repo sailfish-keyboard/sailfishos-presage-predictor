@@ -25,6 +25,12 @@ BuildRequires:  libmarisa-devel
 BuildRequires:  hunspell-devel >= 1.5.1
 Obsoletes:   presage-data
 
+%if 0%{?sailfishos_version} >= 50200
+%define handler_datadir %{_datadir}/maliit/plugins/com/jolla/handlers
+%else
+%define handler_datadir %{_datadir}/maliit/plugins/com/jolla
+%endif
+
 %description
 Keyboard prediction plugin based on the Presage prediction engine
 
@@ -39,7 +45,7 @@ Categories:
 
 %build
 
-%qtc_qmake5 
+%qtc_qmake5 HANDLER_DATADIR=%{handler_datadir}
 
 %qtc_make %{?_smp_mflags}
 
@@ -57,11 +63,7 @@ systemctl-user restart maliit-server.service || true
 %defattr(-,root,root,-)
 %{_libdir}/qt5/qml/hu/mm/presagepredictor/libPresagePredictor.so
 %{_libdir}/qt5/qml/hu/mm/presagepredictor/qmldir
-%if 0%{?sailfishos_version} >= 52000
-%define _handler_datadir %{_datadir}/maliit/plugins/com/jolla/handlers
-%else
-%define _handler_datadir %{_datadir}/maliit/plugins/com/jolla
-%endif
-%{_handler_datadir}/PresageInputHandler.qml
+
+%{handler_datadir}/PresageInputHandler.qml
 %{_datadir}/presage/database_empty
 %{_sysconfdir}/presage.xml

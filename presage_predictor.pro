@@ -42,8 +42,10 @@ installPath = $$[QT_INSTALL_QML]/$$replace(uri, \\., /)
 qmldir.path = $$installPath
 target.path = $$installPath
 
+isEmpty(HANDLER_DATADIR): \
+    HANDLER_DATADIR = /usr/share/maliit/plugins/com/jolla/handlers
 inputhandler.files = $$_PRO_FILE_PWD_/qml/PresageInputHandler.qml
-inputhandler.path = /usr/share/maliit/plugins/com/jolla
+inputhandler.path = $$HANDLER_DATADIR
 
 INSTALLS += target qmldir inputhandler
 
